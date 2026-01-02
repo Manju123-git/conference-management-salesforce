@@ -1,0 +1,19 @@
+<template>
+    <lightning-layout multiple-rows>
+
+        <!-- LEFT: Search -->
+        <lightning-layout-item size="6" padding="around-small">
+            <c-speaker-search
+                onspeakersfound={handleSpeakersFound}>
+            </c-speaker-search>
+        </lightning-layout-item>
+
+        <!-- LEFT: List -->
+        <lightning-layout-item size="6" padding="around-small">
+            <c-speaker-list
+                speakers={speakers}>
+            </c-speaker-list>
+        </lightning-layout-item>
+
+    </lightning-layout>
+</template>

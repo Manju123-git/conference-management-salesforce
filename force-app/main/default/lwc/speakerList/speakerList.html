@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Speakers" icon-name="standard:people">
+
+        <lightning-datatable
+            key-field="Id"
+            data={speakers}
+            columns={columns}
+            hide-checkbox-column
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+
+    </lightning-card>
+</template>

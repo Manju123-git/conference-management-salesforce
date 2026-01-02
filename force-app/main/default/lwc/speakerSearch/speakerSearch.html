@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="Speaker Search" icon-name="standard:people">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Speaker Name -->
+            <lightning-input
+                type="text"
+                label="Speaker Name"
+                value={speakerName}
+                onchange={handleNameChange}>
+            </lightning-input>
+
+            <!-- Speciality -->
+            <lightning-combobox
+                label="Speciality"
+                value={speciality}
+                options={specialityOptions}
+                onchange={handleSpecialityChange}>
+            </lightning-combobox>
+
+            <!-- Search Button -->
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}>
+                </lightning-button>
+            </div>
+
+        </div>
+
+    </lightning-card>
+</template>

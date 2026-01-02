@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="Book Session" icon-name="standard:event">
+
+        <div class="slds-p-around_medium">
+
+            <!-- No speaker selected -->
+            <template if:false={speakerSelected}>
+                <p>Select a speaker to book a session.</p>
+            </template>
+
+            <!-- Speaker selected -->
+            <template if:true={speakerSelected}>
+
+                <p><strong>Name:</strong> {speakerName}</p>
+                <p><strong>Speciality:</strong> {speciality}</p>
+
+                <lightning-input
+                    type="date"
+                    label="Session Date"
+                    min={today}
+                    onchange={handleDateChange}>
+                </lightning-input>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                        label="Check Availability"
+                        onclick={checkAvailability}
+                        variant="neutral">
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Create Assignment"
+                        variant="brand"
+                        class="slds-m-left_small"
+                        disabled={disableCreate}
+                        onclick={createAssignment}>
+                    </lightning-button>
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
