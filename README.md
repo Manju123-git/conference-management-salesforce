@@ -1,18 +1,115 @@
-# Salesforce DX Project: Next Steps
+# Conference Management App - Salesforce
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+## Project Overview
+A custom Salesforce application built using Apex and Lightning Web Components (LWC) to manage conference speakers, sessions, and scheduling.
 
-## How Do You Plan to Deploy Your Changes?
+This application allows users to:
+- Search speakers
+- Manage sessions
+- Check speaker availability
+- Prevent overlapping session assignments
+- Create assignments using a custom Lightning interface
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+---
 
-## Configure Your Salesforce DX Project
+## Features
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+### Speaker Management
+- Store speaker details
+- Search speakers by name and speciality
 
-## Read All About It
+### Session Management
+- Create conference sessions
+- Manage session timings and levels
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+### Conflict Detection
+Implemented bulk-safe Apex trigger logic to prevent speakers from being assigned to overlapping sessions.
+
+### Availability Validation
+Checks speaker availability before assignment creation.
+
+### Lightning Web Components (LWC)
+Custom UI built using:
+- Parent-child communication
+- Lightning Message Service (LMS)
+- Data tables
+- Toast notifications
+
+---
+
+## Technologies Used
+
+- Salesforce Apex
+- Lightning Web Components (LWC)
+- SOQL
+- Lightning Message Service (LMS)
+- Salesforce DX
+- JavaScript
+- HTML/CSS
+
+---
+
+## Custom Objects
+
+### Speaker__c
+- Name
+- Email
+- Bio
+- Speciality__c
+
+### Session__c
+- Title
+- Session_Date__c
+- Start_Time__c
+- End_Time__c
+- Level__c
+
+### Speaker_Assignment__c
+Junction object between:
+- Speaker__c
+- Session__c
+
+---
+
+## Apex Features
+
+- Bulk-safe trigger
+- Collections (Map, Set)
+- Conflict validation
+- Efficient SOQL queries
+
+---
+
+## LWC Components
+
+### speakerSearch
+Search speakers using filters.
+
+### speakerList
+Displays speakers using lightning-datatable.
+
+### bookSession
+Displays speaker details and handles assignment creation.
+
+---
+
+## Advanced Concepts Used
+
+- Apex Collections
+- Bulkification
+- LMS Communication
+- Parent-Child Communication
+- Toast Notifications
+- Dynamic UI Updates
+
+---
+
+## Deployment
+
+This project was developed using Salesforce DX and deployed into a Salesforce Developer Edition Org.
+
+---
+
+## Author
+
+Manjusha Damacharla
